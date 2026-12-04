@@ -22,8 +22,10 @@ export interface SnapshotStore {
 const sqlQuote = (value: string): string => `'${value.replace(/'/g, "''")}'`;
 
 export function createSnapshotStore(databaseUrl: string, filePath: string): SnapshotStore {
-  const isLocal = /localhost|127\.0\.0\.1/.test(databaseUrl);
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 1, ssl: isLocal ? false : { rejectUnauthorized: true } });
+  // Render's internal hostname (no dots, e.g. dpg-xxx-a) does not use SSL; external hosts do.
+  const host = new URL(databaseUrl).hostname;
+  const useSsl = host.includes('.') && !/localhost|127\.0\.0\.1/.test(host);
+  const pool = new pg.Pool({ connectionString: databaseUrl, max: 1, ssl: useSsl ? { rejectUnauthorized: true } : false });
   let queue: Promise<void> = Promise.resolve();
 
   const ensureTable = () => pool.query(
