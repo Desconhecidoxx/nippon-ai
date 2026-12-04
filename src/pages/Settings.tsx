@@ -25,9 +25,9 @@ function VoicePicker({ value, rate, onChange }: { value: string; rate: number; o
     <option key={v.id} value={v.id}>{v.id} — {v.style}</option>
   ));
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex w-full items-center gap-2 sm:w-auto">
       <select value={value} onChange={(e) => onChange(e.target.value)} aria-label="Voz do app"
-        className="h-10 rounded-xl border border-line bg-bg px-3 text-sm outline-none focus:border-beni">
+        className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 text-sm outline-none focus:border-beni sm:max-w-72">
         <optgroup label="Femininas">{group(true)}</optgroup>
         <optgroup label="Masculinas">{group(false)}</optgroup>
       </select>
@@ -40,7 +40,7 @@ function Row({ title, desc, children }: { title: string; desc?: string; children
   return (
     <div className="flex flex-col gap-3 border-b border-line py-5 last:border-0 sm:flex-row sm:items-center sm:justify-between">
       <div><p className="font-medium">{title}</p>{desc && <p className="text-sm text-muted">{desc}</p>}</div>
-      <div className="shrink-0">{children}</div>
+      <div className="min-w-0 sm:shrink-0">{children}</div>
     </div>
   );
 }

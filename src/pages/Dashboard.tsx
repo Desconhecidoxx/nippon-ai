@@ -133,7 +133,7 @@ export function Dashboard() {
           <Eyebrow>Módulos</Eyebrow>
           <Link to="/aprender" className="text-sm text-muted hover:text-beni">Todos →</Link>
         </div>
-        <div className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
           {stats.modules.map((m) => (
             <Link key={m.module} to={`/aprender/${m.module}`} className="group">
               <div className="flex items-baseline justify-between">

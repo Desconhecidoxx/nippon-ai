@@ -33,7 +33,7 @@ export default function ModulePage() {
               {level === user.level && <Badge tone="beni">Seu nível</Badge>}
               <span className="h-px flex-1 bg-line" />
             </div>
-            <ol className="grid gap-3 md:grid-cols-2 stagger">
+            <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 stagger">
               {data.lessons.filter((l) => l.level === level).map((l) => {
                 const blocked = l.generated && !l.ready && !data.aiAvailable;
                 const body = (

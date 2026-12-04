@@ -8,14 +8,14 @@ import { useAuth, useUser } from '../hooks/useAuth.tsx';
 import { Logo } from './Logo.tsx';
 import { cx } from './ui.tsx';
 
-interface NavItem { to: string; label: string; jp: string; icon: ComponentType<{ className?: string }> }
+interface NavItem { to: string; label: string; short?: string; jp: string; icon: ComponentType<{ className?: string }> }
 
 const NAV: NavItem[] = [
   { to: '/', label: 'Início', jp: '家', icon: Home },
   { to: '/sensei', label: 'Sensei AI', jp: '先生', icon: MessageCircle },
   { to: '/aprender', label: 'Aprender', jp: '学', icon: BookOpen },
   { to: '/revisao', label: 'Revisão', jp: '復習', icon: Layers },
-  { to: '/plano', label: 'Plano de hoje', jp: '計画', icon: CalendarCheck },
+  { to: '/plano', label: 'Plano de hoje', short: 'Plano do dia', jp: '計画', icon: CalendarCheck },
   { to: '/pratica', label: 'Prática', jp: '練習', icon: Dumbbell },
   { to: '/progresso', label: 'Progresso', jp: '進歩', icon: LineChart },
   { to: '/config', label: 'Configurações', jp: '設定', icon: Settings },
@@ -119,9 +119,9 @@ export function Layout() {
               {MORE_NAV.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <NavLink key={item.to} to={item.to} className={({ isActive }) => cx('flex items-center gap-3 rounded-2xl border px-4 py-4 text-[15px] active:scale-[0.98] transition', isActive ? 'border-beni/50 bg-beni/10 text-beni' : 'border-line bg-surface-2/50')}>
-                    <Icon className="size-5" />
-                    {item.label}
+                  <NavLink key={item.to} to={item.to} className={({ isActive }) => cx('flex min-w-0 items-center gap-2.5 rounded-2xl border px-3.5 py-4 text-[14px] leading-tight active:scale-[0.98] transition', isActive ? 'border-beni/50 bg-beni/10 text-beni' : 'border-line bg-surface-2/50')}>
+                    <Icon className="size-5 shrink-0" />
+                    <span className="truncate">{item.short ?? item.label}</span>
                   </NavLink>
                 );
               })}

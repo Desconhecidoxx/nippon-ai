@@ -100,7 +100,7 @@ export default function Practice() {
     <>
       <PageHeader eyebrow="Exercícios personalizados" title="Prática" jp="練習" />
       {error && <div className="mb-6"><Notice tone="warn">{error}</Notice></div>}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card className="relative overflow-hidden p-7">
           <span aria-hidden lang="ja" className="pointer-events-none absolute -right-4 -top-8 font-display text-[140px] text-beni/[0.07]">師</span>
           <Sparkles className="size-6 text-beni" />

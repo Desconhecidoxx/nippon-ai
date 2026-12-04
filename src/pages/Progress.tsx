@@ -29,7 +29,7 @@ export default function Progress() {
   return (
     <>
       <PageHeader eyebrow="Painel de evolução" title="Progresso" jp="進歩" />
-      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
         <Card className="flex flex-col items-center gap-4 p-8 text-center">
           <ProgressRing value={stats.levelProgress / 100} size={180} stroke={13}>
             <div><p className="font-display text-5xl font-extrabold">{stats.level}</p><p className="text-xs text-muted">{stats.levelProgress}% concluído</p></div>
@@ -53,7 +53,7 @@ export default function Progress() {
 
       <Card className="mt-6 p-6 sm:p-8">
         <Eyebrow className="mb-5">Por módulo · aulas concluídas e precisão (14 dias)</Eyebrow>
-        <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
           {stats.modules.map((m) => (
             <div key={m.module} className="flex items-center gap-4">
               <span lang="ja" className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 font-display text-lg">{MODULE_META[m.module].accent}</span>
@@ -77,7 +77,7 @@ export default function Progress() {
           <span lang="ja" className="font-display text-3xl text-beni/60">記憶</span>
         </div>
         <p className="mt-4 text-muted">{memory.summary || 'Converse com o Sensei: a cada algumas mensagens ele atualiza esta ficha com seus pontos fortes, dificuldades e próximos focos.'}</p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           <List title="Pontos fortes" items={memory.strengths} tone="ok" />
           <List title="Dificuldades" items={memory.weaknesses} tone="beni" />
           <List title="Erros recorrentes" items={memory.recurringMistakes} tone="gold" />
