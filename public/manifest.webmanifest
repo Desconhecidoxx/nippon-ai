@@ -1,0 +1,23 @@
+{
+  "name": "NIPPON AI — Aprenda japonês",
+  "short_name": "Nippon AI",
+  "description": "Aprenda japonês do N5 ao N1 com aulas, escrita à mão, revisão inteligente e um Sensei com voz.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Falar com o Sensei", "short_name": "Sensei", "url": "/sensei", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Revisão do dia", "short_name": "Revisão", "url": "/revisao", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

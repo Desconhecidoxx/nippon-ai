@@ -1,0 +1,35 @@
+
+# Render Blueprint: one web service + one PostgreSQL database (both free).
+# The database keeps a copy of the SQLite file (see server/snapshot.ts).
+# Secret keys are not stored here: fill them in the Render dashboard.
+services:
+  - type: web
+    name: nippon-ai
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nippon-db
+          property: connectionString
+      - key: APP_ORIGIN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AZURE_SPEECH_KEY
+        sync: false
+
+databases:
+  - name: nippon-db
+    databaseName: nippon
+    user: nippon
+    plan: free
