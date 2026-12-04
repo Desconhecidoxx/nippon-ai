@@ -66,6 +66,8 @@ export function createApp(db: Db, env: AppEnv, ai: AiClient, tts: TtsService = c
 
   const dist = path.resolve('dist');
   if (env.isProduction && fs.existsSync(dist)) {
+    // express.static skips dot-folders; Android reads /.well-known/assetlinks.json to trust the APK.
+    app.use('/.well-known', express.static(path.join(dist, '.well-known'), { maxAge: '1h' }));
     app.use(express.static(dist, { index: false, maxAge: '1h' }));
     app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
   }

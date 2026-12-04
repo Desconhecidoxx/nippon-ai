@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nipponai.app",
+      "sha256_cert_fingerprints": [
+        "66:AB:96:6F:51:6D:DE:CC:5F:29:4F:5D:3C:C8:5D:25:DD:22:1A:A5:8E:94:4E:DF:63:1D:26:2B:57:59:80:82"
+      ]
+    }
+  }
+]

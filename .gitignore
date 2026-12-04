@@ -4,3 +4,11 @@ dist
 coverage
 .env
 *.log
+
+# Android (TWA)
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+*.jks
+keystore.properties
