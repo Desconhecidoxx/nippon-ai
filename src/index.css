@@ -59,6 +59,16 @@ html[data-theme='light'] { color-scheme: light; }
 
 body { min-height: 100dvh; }
 
+/* App feel on phones: never scroll sideways, no rubber-band, no grey tap flash. */
+html, body { overflow-x: clip; max-width: 100%; }
+body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+nav, button, a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button, a { touch-action: manipulation; }
+#root { min-width: 0; }
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.animate-sheet { animation: sheet-up 260ms var(--ease-out-soft); }
+
 :lang(ja), .jp { font-family: var(--font-jp); font-feature-settings: 'palt'; }
 
 ::selection { background: rgb(var(--beni) / 0.3); }

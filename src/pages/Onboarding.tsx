@@ -40,7 +40,7 @@ export function Onboarding() {
       </div>
 
       <h2 className="mt-12 text-sm font-semibold uppercase tracking-[0.18em] text-muted">Seu nível atual</h2>
-      <div className="mt-4 grid gap-3 stagger">
+      <div className="mt-4 grid grid-cols-1 gap-3 stagger">
         {LEVELS.map((l) => (
           <button key={l.id} type="button" onClick={() => setLevel(l.id as typeof level)}
             className={cx('flex items-center gap-4 rounded-2xl border p-4 text-left transition', level === l.id ? 'border-beni bg-beni/8' : 'border-line bg-surface hover:border-ink/30')}>

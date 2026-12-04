@@ -81,7 +81,7 @@ export function Dashboard() {
         <Metric icon={Sparkles} label="progresso geral" value={`${stats.overallProgress}%`} sub={`${stats.lessonsCompleted} aulas`} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
         {/* Plan */}
         <Card className="p-6">
           <div className="flex items-start justify-between gap-4">

@@ -1,5 +1,5 @@
 import {
-  BookOpen, CalendarCheck, Dumbbell, Home, Layers, LineChart, LogOut, Menu, MessageCircle, Moon, Settings, Sun, X,
+  BookOpen, CalendarCheck, Dumbbell, Home, Layers, LayoutGrid, LineChart, LogOut, MessageCircle, Moon, Settings, Sun,
 } from 'lucide-react';
 import { useEffect, useState, type ComponentType } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
@@ -21,7 +21,9 @@ const NAV: NavItem[] = [
   { to: '/config', label: 'Configurações', jp: '設定', icon: Settings },
 ];
 
-const MOBILE_NAV = [NAV[0], NAV[2], NAV[1], NAV[3], NAV[6]];
+/** Bottom tabs: Início, Aprender, Sensei (center), Revisão + a "Mais" sheet with the rest. */
+const MOBILE_NAV = [NAV[0], NAV[2], NAV[1], NAV[3]];
+const MORE_NAV = [NAV[4], NAV[5], NAV[6], NAV[7]];
 
 function NavItemLink({ item, onClick }: { item: NavItem; onClick?: () => void }) {
   const Icon = item.icon;
@@ -66,9 +68,10 @@ function ThemeToggle() {
 export function Layout() {
   const user = useUser();
   const { logout } = useAuth();
-  const [drawer, setDrawer] = useState(false);
+  const [more, setMore] = useState(false);
   const location = useLocation();
-  useEffect(() => setDrawer(false), [location.pathname]);
+  useEffect(() => setMore(false), [location.pathname]);
+  const inMore = MORE_NAV.some((item) => location.pathname.startsWith(item.to));
   const immersive = location.pathname.startsWith('/aula/') || location.pathname === '/sensei';
 
   return (
@@ -92,28 +95,40 @@ export function Layout() {
         </button>
       </aside>
 
-      {/* Mobile top bar */}
-      <header className="app-chrome sticky top-0 z-30 flex items-center justify-between border-b border-line bg-bg/85 px-4 py-3 backdrop-blur lg:hidden">
+      {/* Mobile top bar: brand only, navigation lives in the bottom tabs */}
+      <header className="app-chrome sticky top-0 z-30 flex items-center gap-2.5 border-b border-line bg-bg/90 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur lg:hidden">
         <Logo compact />
         <span className="font-display text-base font-extrabold tracking-[0.08em]">NIPPON<span className="text-beni"> AI</span></span>
-        <button onClick={() => setDrawer(true)} className="grid size-9 place-items-center rounded-full border border-line" aria-label="Abrir menu">
-          <Menu className="size-4" />
-        </button>
+        <span className="ml-auto rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">Nível {user.level}</span>
       </header>
 
-      {drawer && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button className="absolute inset-0 bg-black/50" aria-label="Fechar menu" onClick={() => setDrawer(false)} />
-          <div className="absolute right-0 top-0 flex h-full w-[82%] max-w-xs flex-col bg-surface p-5 animate-rise">
-            <div className="flex items-center justify-between">
-              <Logo />
-              <button onClick={() => setDrawer(false)} className="grid size-9 place-items-center rounded-full border border-line" aria-label="Fechar menu"><X className="size-4" /></button>
-            </div>
-            <nav className="mt-8 flex flex-col gap-1">{NAV.map((item) => <NavItemLink key={item.to} item={item} />)}</nav>
-            <div className="mt-auto flex items-center justify-between">
-              <button onClick={() => void logout()} className="flex items-center gap-2 text-sm text-muted"><LogOut className="size-4" /> Sair</button>
+      {more && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mais opções">
+          <button className="absolute inset-0 bg-black/55" aria-label="Fechar" onClick={() => setMore(false)} />
+          <div className="absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-line bg-surface px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3 animate-sheet">
+            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-line" />
+            <div className="mb-4 flex items-center gap-3 px-1">
+              <div className="grid size-11 place-items-center rounded-full bg-beni/15 font-display text-lg font-bold text-beni">{user.name.slice(0, 1).toUpperCase()}</div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium">{user.name}</p>
+                <p className="text-xs text-muted">Nível {user.level}</p>
+              </div>
               <ThemeToggle />
             </div>
+            <nav aria-label="Mais seções" className="grid grid-cols-2 gap-2">
+              {MORE_NAV.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink key={item.to} to={item.to} className={({ isActive }) => cx('flex items-center gap-3 rounded-2xl border px-4 py-4 text-[15px] active:scale-[0.98] transition', isActive ? 'border-beni/50 bg-beni/10 text-beni' : 'border-line bg-surface-2/50')}>
+                    <Icon className="size-5" />
+                    {item.label}
+                  </NavLink>
+                );
+              })}
+            </nav>
+            <button onClick={() => void logout()} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm text-muted active:bg-surface-2">
+              <LogOut className="size-4" /> Sair da conta
+            </button>
           </div>
         </div>
       )}
@@ -129,14 +144,23 @@ export function Layout() {
           const Icon = item.icon;
           const center = item.to === '/sensei';
           return (
-            <NavLink key={item.to} to={item.to} end={item.to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-1 py-2.5 text-[10.5px]', isActive ? 'text-beni' : 'text-muted')}>
+            <NavLink key={item.to} to={item.to} end={item.to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-1 py-2.5 text-[11px] active:scale-95 transition', isActive && !more ? 'text-beni font-medium' : 'text-muted')}>
               {center ? (
                 <span className="-mt-6 grid size-12 place-items-center rounded-full bg-beni text-white shadow-[0_10px_24px_-8px_rgb(var(--beni)/0.9)]"><Icon className="size-5" /></span>
-              ) : <Icon className="size-5" />}
+              ) : <Icon className="size-[22px]" />}
               {item.label.split(' ')[0]}
             </NavLink>
           );
         })}
+        <button
+          type="button"
+          onClick={() => setMore((v) => !v)}
+          aria-expanded={more}
+          className={cx('flex flex-col items-center gap-1 py-2.5 text-[11px] active:scale-95 transition', more || inMore ? 'text-beni font-medium' : 'text-muted')}
+        >
+          <LayoutGrid className="size-[22px]" />
+          Mais
+        </button>
       </nav>
     </div>
   );
